@@ -69,6 +69,17 @@
             pointer-events: none;
         }
 
+        /* Canvas de pétalos flotantes */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
         .wrapper {
             width: 100%;
             max-width: 1000px;
@@ -190,6 +201,8 @@
             border-radius: 20px;
             margin-bottom: 30px;
             box-shadow: var(--shadow-soft);
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .user-profile {
@@ -210,6 +223,25 @@
             justify-content: center;
             color: #fff;
             font-weight: 700;
+        }
+
+        .user-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .streak-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #fff1f3;
+            color: #e5989b;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #ffe5e9;
         }
 
         .btn-logout {
@@ -358,10 +390,57 @@
             margin-bottom: 25px;
         }
 
+        /* SELECTOR DE FLOR / EMOCIÓN */
+        .flower-selector-wrap {
+            margin-bottom: 18px;
+        }
+
+        .flower-selector-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .flower-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .flower-opt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            background-color: #fffbf9;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .flower-opt-btn:hover {
+            border-color: var(--accent-pink);
+            transform: translateY(-1px);
+        }
+
+        .flower-opt-btn.active {
+            background: linear-gradient(135deg, #fff1f3 0%, #fae6ec 100%);
+            border-color: var(--accent-pink);
+            color: #e5989b;
+            box-shadow: 0 3px 10px rgba(255, 183, 197, 0.35);
+        }
+
         /* TEXTAREA Y FORM */
         textarea {
             width: 100%;
-            height: 140px;
+            height: 120px;
             border: 1px solid var(--card-border);
             background-color: #fffbf9;
             border-radius: 18px;
@@ -372,7 +451,7 @@
             outline: none;
             resize: none;
             transition: all 0.3s ease;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         textarea:focus {
@@ -508,7 +587,7 @@
             transform: scale(1.3) rotate(8deg);
         }
 
-        /* HISTORIAL */
+        /* HISTORIAL Y FILTROS */
         .history-card {
             background-color: var(--card-bg);
             border-radius: 28px;
@@ -516,6 +595,66 @@
             padding: 35px;
             box-shadow: var(--shadow-card);
             margin-bottom: 40px;
+        }
+
+        .history-controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 680px) {
+            .history-controls {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .history-search-input {
+            flex: 1;
+            max-width: 320px;
+            padding: 10px 18px;
+            border: 1px solid var(--card-border);
+            background-color: #fffbf9;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .history-search-input:focus {
+            border-color: var(--text-accent);
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(195, 166, 212, 0.3);
+        }
+
+        .history-filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-tag {
+            padding: 6px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            background-color: #fffbf9;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            background-color: #fff1f3;
+            border-color: var(--accent-pink);
+            color: #e5989b;
         }
 
         .history-grid {
@@ -573,6 +712,15 @@
             font-style: italic;
         }
 
+        .empty-history {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+            grid-column: 1 / -1;
+        }
+
         /* MODAL PERSONALIZADO COZY */
         .modal-overlay {
             position: fixed;
@@ -593,7 +741,7 @@
             border-radius: 28px;
             border: 1px solid var(--card-border);
             padding: 40px;
-            max-width: 440px;
+            max-width: 460px;
             width: calc(100% - 40px);
             box-shadow: var(--shadow-card);
             text-align: center;
@@ -621,13 +769,40 @@
             margin-bottom: 25px;
         }
 
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-modal-download {
+            background-color: #fff1f3;
+            color: #e5989b;
+            border: 1px solid #ffe5e9;
+            padding: 12px 22px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-download:hover {
+            background-color: #ffe5e9;
+            transform: translateY(-1px);
+        }
+
         .btn-modal-close {
             background-color: var(--text-accent);
             color: #fff;
             border: none;
-            padding: 12px 30px;
+            padding: 12px 26px;
             border-radius: 20px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(195, 166, 212, 0.4);
@@ -707,6 +882,8 @@
 </head>
 <body>
 
+    <canvas id="petals-canvas"></canvas>
+
     <div class="glow-sphere-1"></div>
     <div class="glow-sphere-2"></div>
 
@@ -719,7 +896,12 @@
             <span class="modal-emoji" id="m-emoji">🌻</span>
             <h3 class="modal-title" id="m-title">Título</h3>
             <p class="modal-desc" id="m-desc">Contenido</p>
-            <button class="btn-modal-close" onclick="closeModal()">Cerrar con Amor</button>
+            <div class="modal-actions">
+                <button class="btn-modal-download" id="btn-modal-download">
+                    <i class="fa-solid fa-download"></i> Guardar Tarjeta
+                </button>
+                <button class="btn-modal-close" onclick="closeModal()">Cerrar con Amor</button>
+            </div>
         </div>
     </div>
 
@@ -755,9 +937,14 @@
                 <div class="avatar" id="nav-initial">U</div>
                 <span id="nav-user-email">cargando@diario.com</span>
             </div>
-            <button class="btn-logout" id="btn-logout">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión
-            </button>
+            <div class="user-actions-group">
+                <div class="streak-pill" id="nav-streak">
+                    <i class="fa-solid fa-fire-flame-curved"></i> <span id="nav-streak-text">1 día floreciendo</span>
+                </div>
+                <button class="btn-logout" id="btn-logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión
+                </button>
+            </div>
         </nav>
 
         <!-- Encabezado de la página -->
@@ -789,6 +976,30 @@
                 </div>
 
                 <form id="gratitude-form">
+                    <div class="flower-selector-wrap">
+                        <label class="flower-selector-label">Elige la flor de tu gratitud:</label>
+                        <div class="flower-options" id="flower-options">
+                            <button type="button" class="flower-opt-btn active" data-emoji="🌻">
+                                <span>🌻</span> Alegría
+                            </button>
+                            <button type="button" class="flower-opt-btn" data-emoji="🌸">
+                                <span>🌸</span> Paz
+                            </button>
+                            <button type="button" class="flower-opt-btn" data-emoji="🌷">
+                                <span>🌷</span> Amor Propio
+                            </button>
+                            <button type="button" class="flower-opt-btn" data-emoji="🌹">
+                                <span>🌹</span> Gratitud
+                            </button>
+                            <button type="button" class="flower-opt-btn" data-emoji="🌼">
+                                <span>🌼</span> Ternura
+                            </button>
+                            <button type="button" class="flower-opt-btn" data-emoji="🌺">
+                                <span>🌺</span> Esperanza
+                            </button>
+                        </div>
+                    </div>
+
                     <label class="form-hint" for="gratitude-text">Hoy agradezco por...</label>
                     <textarea id="gratitude-text" placeholder="Escribe aquí tu pensamiento positivo..." required></textarea>
                     
@@ -833,6 +1044,19 @@
             <h2 class="block-title">Recuerdos sembrados</h2>
             <p class="block-desc" style="margin-bottom:0;">Vuelve a tus palabras bonitas cuando necesites recordar cuánta luz ya existe en tu camino.</p>
 
+            <div class="history-controls">
+                <input type="text" id="history-search" class="history-search-input" placeholder="🔍 Buscar en tus recuerdos...">
+                <div class="history-filter-tags" id="history-filter-tags">
+                    <button type="button" class="filter-tag active" data-filter="all">Todas</button>
+                    <button type="button" class="filter-tag" data-filter="🌻">🌻</button>
+                    <button type="button" class="filter-tag" data-filter="🌸">🌸</button>
+                    <button type="button" class="filter-tag" data-filter="🌷">🌷</button>
+                    <button type="button" class="filter-tag" data-filter="🌹">🌹</button>
+                    <button type="button" class="filter-tag" data-filter="🌼">🌼</button>
+                    <button type="button" class="filter-tag" data-filter="🌺">🌺</button>
+                </div>
+            </div>
+
             <div class="history-grid" id="history-grid">
                 <!-- Tarjetas del historial inyectadas -->
             </div>
@@ -868,8 +1092,6 @@
             "Confía en el proceso silencioso de tu propio florecer."
         ];
 
-        const plantEmojis = ['🌻', '🌷', '🌸', '🌹', '🌼', '🌺'];
-
         // ELEMENTOS DEL DOM
         const authPanel = document.getElementById('auth-panel');
         const appPanel = document.getElementById('app-panel');
@@ -879,6 +1101,7 @@
 
         const navInitial = document.getElementById('nav-initial');
         const navUserEmail = document.getElementById('nav-user-email');
+        const navStreakText = document.getElementById('nav-streak-text');
         const btnLogout = document.getElementById('btn-logout');
         
         const quoteText = document.getElementById('quote-text');
@@ -888,11 +1111,42 @@
         const flowerCounter = document.getElementById('flower-counter');
         const gardenFloorBox = document.getElementById('garden-floor-box');
         const historyGrid = document.getElementById('history-grid');
+        const historySearch = document.getElementById('history-search');
+        const historyFilterTags = document.getElementById('history-filter-tags');
+        const flowerOptionButtons = document.querySelectorAll('.flower-opt-btn');
+        const btnModalDownload = document.getElementById('btn-modal-download');
+        const modalRoot = document.getElementById('modal-root');
 
         let currentUserId = null;
         let entriesList = [];
+        let selectedFlowerEmoji = '🌻';
+        let activeHistoryFilter = 'all';
+        let currentModalData = { title: '', text: '', emoji: '🌻' };
 
-        // NOTIFICACIONES ELEGANTES (Sustituto de alert)
+        // SELECTOR DE FLOR
+        flowerOptionButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                flowerOptionButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedFlowerEmoji = btn.getAttribute('data-emoji') || '🌻';
+            });
+        });
+
+        // FILTROS Y BÚSQUEDA DEL HISTORIAL
+        historySearch.addEventListener('input', () => {
+            renderHistoryGrid();
+        });
+
+        historyFilterTags.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                historyFilterTags.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                activeHistoryFilter = tag.getAttribute('data-filter') || 'all';
+                renderHistoryGrid();
+            });
+        });
+
+        // NOTIFICACIONES ELEGANTES
         function notify(message, isError = false) {
             const container = document.getElementById('toast-root');
             const toast = document.createElement('div');
@@ -909,17 +1163,196 @@
             }, 3500);
         }
 
+        // SÍNTESIS DE SONIDO SUAVE (ARPA / CRISTAL)
+        function playBloomSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0, now + i * 0.08);
+                    gain.gain.linearRampToValueAtTime(0.12, now + i * 0.08 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 1.2);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 1.3);
+                });
+            } catch (e) {}
+        }
+
+        // LLUVIA DE PÉTALOS EN CANVAS
+        function triggerPetals() {
+            const canvas = document.getElementById('petals-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const petals = [];
+            const colors = ['#ffb7c5', '#ffccd5', '#ebdcf5', '#fceade', '#fff0f3'];
+            const emojis = ['🌸', '✨', '🌷', '💮', '💖'];
+
+            for (let i = 0; i < 40; i++) {
+                petals.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 100,
+                    size: Math.random() * 12 + 10,
+                    speedY: Math.random() * 2.2 + 1.6,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 4 - 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    emoji: Math.random() > 0.45 ? emojis[Math.floor(Math.random() * emojis.length)] : null
+                });
+            }
+
+            const startTime = performance.now();
+            function animate(time) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = 0;
+                petals.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += Math.sin(p.y * 0.02) + p.speedX;
+                    p.rotation += p.rotSpeed;
+
+                    if (p.y < canvas.height + 50) {
+                        active++;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        if (p.emoji) {
+                            ctx.font = `${p.size}px serif`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(p.emoji, 0, 0);
+                        } else {
+                            ctx.fillStyle = p.color;
+                            ctx.beginPath();
+                            ctx.ellipse(0, 0, p.size / 2, p.size, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    }
+                });
+
+                if (active > 0 && time - startTime < 4200) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // DESCARGAR TARJETA AESTHETIC
+        function downloadAestheticCard(title, text, emoji) {
+            const cardCanvas = document.createElement('canvas');
+            const width = 800;
+            const height = 960;
+            cardCanvas.width = width;
+            cardCanvas.height = height;
+            const ctx = cardCanvas.getContext('2d');
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+            bgGrad.addColorStop(0, '#fff7f2');
+            bgGrad.addColorStop(1, '#f9ecf6');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.strokeStyle = '#f2ddd7';
+            ctx.lineWidth = 3;
+            if (ctx.roundRect) {
+                ctx.beginPath();
+                ctx.roundRect(40, 40, width - 80, height - 80, 24);
+                ctx.stroke();
+            } else {
+                ctx.strokeRect(40, 40, width - 80, height - 80);
+            }
+
+            ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#e5989b';
+            ctx.textAlign = 'center';
+            ctx.fillText('CLUB DE GRATITUD', width / 2, 120);
+
+            ctx.font = '76px serif';
+            ctx.fillText(emoji, width / 2, 240);
+
+            ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#8e7d73';
+            ctx.fillText(title, width / 2, 310);
+
+            ctx.strokeStyle = '#ebdcf5';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(width / 2 - 70, 350);
+            ctx.lineTo(width / 2 + 70, 350);
+            ctx.stroke();
+
+            ctx.font = 'italic 26px "Playfair Display", serif';
+            ctx.fillStyle = '#6a4a3a';
+            ctx.textAlign = 'center';
+
+            const words = `"${text}"`.split(' ');
+            let line = '';
+            let y = 430;
+            const maxWidth = width - 180;
+            const lineHeight = 44;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line, width / 2, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, width / 2, y);
+
+            ctx.font = '13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#b09e94';
+            ctx.fillText('Sembrado con amor en el Jardín Interior ✨', width / 2, height - 85);
+
+            const link = document.createElement('a');
+            link.download = `gratitud-${Date.now()}.png`;
+            link.href = cardCanvas.toDataURL('image/png');
+            link.click();
+            notify("¡Tarjeta guardada con éxito! 🌸");
+        }
+
+        btnModalDownload.addEventListener('click', () => {
+            downloadAestheticCard(currentModalData.title, currentModalData.text, currentModalData.emoji);
+        });
+
         // MODAL DETALLE
         window.openModal = function(title, text, emoji) {
+            currentModalData = { title, text, emoji };
             document.getElementById('m-emoji').textContent = emoji;
             document.getElementById('m-title').textContent = title;
             document.getElementById('m-desc').textContent = `"${text}"`;
-            document.getElementById('modal-root').style.display = 'flex';
+            modalRoot.style.display = 'flex';
         }
 
         window.closeModal = function() {
-            document.getElementById('modal-root').style.display = 'none';
+            modalRoot.style.display = 'none';
         }
+
+        modalRoot.addEventListener('click', (e) => {
+            if (e.target === modalRoot) closeModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
 
         // CONTROL DE ACCESO LOCAL
         loginForm.addEventListener('submit', (e) => {
@@ -927,7 +1360,6 @@
             const email = usrEmail.value.trim().toLowerCase();
             const password = usrPassword.value;
 
-            // Comprobar si el usuario existe en nuestra lista
             if (MIS_AMIGOS[email] && MIS_AMIGOS[email] === password) {
                 currentUserId = email;
                 sessionStorage.setItem('current_user_diary', email);
@@ -948,6 +1380,34 @@
             loginForm.reset();
         });
 
+        // CALCULAR RACHA
+        function calculateStreak(entries) {
+            if (!entries || entries.length === 0) return 0;
+            const dates = Array.from(new Set(entries.map(e => new Date(e.createdAt).toDateString())))
+                .map(d => new Date(d))
+                .sort((a, b) => b - a);
+
+            const now = new Date();
+            const todayStr = new Date(now.toDateString());
+            const yesterday = new Date(todayStr);
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            let streak = 0;
+            let checkDate = dates[0] >= todayStr ? todayStr : (dates[0] >= yesterday ? yesterday : null);
+
+            if (!checkDate) return 0;
+
+            for (const d of dates) {
+                if (d.getTime() === checkDate.getTime()) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else if (d < checkDate) {
+                    break;
+                }
+            }
+            return streak;
+        }
+
         // ENTRAR AL DIARIO
         function enterApplication(email) {
             authPanel.style.display = 'none';
@@ -955,15 +1415,12 @@
             navUserEmail.textContent = email;
             navInitial.textContent = email.charAt(0).toUpperCase();
             
-            // Cargar frase motivacional del día
             const daySeed = new Date().getDate() + new Date().getMonth();
             quoteText.textContent = `"${affirmations[daySeed % affirmations.length]}"`;
 
-            // Cargar las flores del diario de ESTE usuario en específico
             const storageKey = 'diary_entries_' + email;
             entriesList = JSON.parse(localStorage.getItem(storageKey)) || [];
 
-            // Si es la primera vez que entra, le regalamos una flor de bienvenida
             if (entriesList.length === 0) {
                 const welcomeEntry = {
                     text: "Por dar el primer paso para cultivar un jardín en mi corazón hoy",
@@ -979,26 +1436,27 @@
             renderGratitudeData();
         }
 
-        // RENDERIZAR JARDÍN E HISTORIAL
-        function renderGratitudeData() {
-            clearBoard();
-
-            // Ordenamos para ver el último agradecimiento primero
+        // RENDERIZAR HISTORIAL CON BÚSQUEDA Y FILTRO
+        function renderHistoryGrid() {
+            historyGrid.innerHTML = '';
+            const query = historySearch.value.trim().toLowerCase();
             const sorted = [...entriesList].sort((a, b) => b.createdAt - a.createdAt);
 
-            sorted.forEach(entry => {
-                // Dibujar flor en el jardín
-                const flower = document.createElement('div');
-                flower.className = 'flower-item';
-                flower.style.left = `${entry.leftPos}%`;
-                flower.textContent = entry.emoji;
-                flower.title = `"${entry.text}" (${entry.dateStr})`;
-                flower.addEventListener('click', () => {
-                    openModal(entry.dateStr, entry.text, entry.emoji);
-                });
-                gardenFloorBox.appendChild(flower);
+            const filtered = sorted.filter(entry => {
+                const matchesEmoji = activeHistoryFilter === 'all' || entry.emoji === activeHistoryFilter;
+                const matchesQuery = !query || entry.text.toLowerCase().includes(query) || (entry.dateStr && entry.dateStr.toLowerCase().includes(query));
+                return matchesEmoji && matchesQuery;
+            });
 
-                // Agregar tarjeta al Archivo del Alma
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-history';
+                empty.textContent = 'No se encontraron recuerdos que coincidan con la búsqueda.';
+                historyGrid.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach(entry => {
                 const item = document.createElement('div');
                 item.className = 'history-item';
                 item.innerHTML = `
@@ -1013,7 +1471,30 @@
                 });
                 historyGrid.appendChild(item);
             });
+        }
 
+        // RENDERIZAR JARDÍN E HISTORIAL
+        function renderGratitudeData() {
+            clearBoard();
+
+            const sorted = [...entriesList].sort((a, b) => b.createdAt - a.createdAt);
+
+            sorted.forEach(entry => {
+                const flower = document.createElement('div');
+                flower.className = 'flower-item';
+                flower.style.left = `${entry.leftPos}%`;
+                flower.textContent = entry.emoji;
+                flower.title = `"${entry.text}" (${entry.dateStr})`;
+                flower.addEventListener('click', () => {
+                    openModal(entry.dateStr, entry.text, entry.emoji);
+                });
+                gardenFloorBox.appendChild(flower);
+            });
+
+            renderHistoryGrid();
+
+            const streak = calculateStreak(entriesList);
+            navStreakText.textContent = streak === 1 ? '1 día floreciendo' : `${streak} días floreciendo`;
             flowerCounter.textContent = sorted.length === 1 ? '1 flor' : `${sorted.length} flores`;
         }
 
@@ -1030,7 +1511,6 @@
             const text = gratitudeText.value.trim();
             if (!text) return;
 
-            // Validar si ya sembró hoy
             const todayStr = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
             const alreadyPlanted = entriesList.some(entry => entry.dateStr?.toLowerCase() === todayStr.toLowerCase());
 
@@ -1043,18 +1523,19 @@
             const newEntry = {
                 text: text,
                 dateStr: todayStr,
-                emoji: plantEmojis[Math.floor(Math.random() * plantEmojis.length)],
+                emoji: selectedFlowerEmoji || '🌻',
                 leftPos: Math.floor(Math.random() * 80) + 10,
                 createdAt: Date.now()
             };
 
             entriesList.push(newEntry);
             
-            // Guardar con la llave única de este usuario
             const storageKey = 'diary_entries_' + currentUserId;
             localStorage.setItem(storageKey, JSON.stringify(entriesList));
 
             renderGratitudeData();
+            playBloomSound();
+            triggerPetals();
             notify("¡Tu gratitud ha florecido en el jardín! ✨");
 
             successBanner.classList.add('active');
